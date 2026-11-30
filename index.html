@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0d1119">
+<title>Auralis · Simulateur d’acquisition</title>
+<link rel="icon" href="./assets/auralis.png">
+<link rel="stylesheet" href="./styles.css">
+<script defer src="./model.js"></script>
+<script defer src="./view.js"></script>
+<script defer src="./state.js"></script>
+<script defer src="./report.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<div id="shell">
+<aside id="side"><div id="sideContent"></div></aside><div id="shade"></div>
+<div class="workspace">
+<header id="topbar"></header>
+<main id="main" tabindex="-1"></main>
+<footer id="footer"><span>Auralis Technologies</span><span>Projections fondées sur des hypothèses</span></footer>
+</div></div>
+<div id="tooltip" role="tooltip" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="dialog"><form method="dialog" id="dialogForm"><div id="dialogBody"></div></form></dialog>
+<input type="file" id="jsonFile" hidden accept=".json,application/json">
+<section id="printReport"></section>
+</body></html>

@@ -1,0 +1,282 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Formules financières · Auralis</title><style>
+:root{font:16px/1.65 system-ui;color:#1d2d43;background:#f6f8fc}body{max-width:850px;margin:auto;padding:28px clamp(16px,4vw,48px) 64px}header{display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid #cbd5e6;padding-bottom:16px}header div{display:flex;align-items:center;gap:10px;font-weight:650}header img{width:34px;height:auto}a{color:#225bef}h1,h2{line-height:1.2;letter-spacing:-.04em}h1{font-size:2.6rem}h2{font-size:1.5rem;margin:2em 0 .6em}table{border-collapse:collapse;background:white;max-width:100%;font-size:.92rem}th,td{border:1px solid #d8e0ec;padding:8px 10px;text-align:left}th{background:#e9effa}li{margin:.55em 0}p{margin:.65em 0}strong{font-weight:650}section{overflow-x:auto}@media print{header a{display:none}body{padding:0;background:white;font-size:10pt}h2{break-after:avoid}}
+</style></head><body><header><div><img src="../assets/auralis.png" alt="">Auralis Technologies</div><a href="../index.html">Ouvrir le simulateur</a></header><section><h1 id="formules-financières">Formules financières</h1>
+<h2 id="périmètre-et-unités">Périmètre et unités</h2>
+<p>Tous les montants sont en euros hors taxes. Les pourcentages sont
+saisis en points de pourcentage, puis divisés par 100 dans les calculs.
+L’horizon va de 1 à 60 mois. Les valeurs affichées sont arrondies à la
+lecture. Les calculs conservent les valeurs décimales, y compris les
+nombres de clients, qui représentent des effectifs attendus.</p>
+<p>Les références commerciales communiquées sont 30 jours gratuits, un
+plafond technique de 25 € et un onboarding pouvant atteindre 10 minutes.
+Les prix de départ sont de 89 €, 349 € et 499 € pour Pro, Scale et
+Growth. Le tarif Enterprise de 799 €, le mix 70/20/10/0, le coût horaire
+de 30 €, les frais techniques de 25 € par mois payant, le support de 5
+€, les frais de paiement de 2 %, les charges fixes de 1 500 € et la
+trésorerie de départ de 25 000 € sont des hypothèses éditables. Le mix
+attribue initialement 0 % à Enterprise.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Hypothèse initiale</th>
+<th style="text-align: right;">Coût technique moyen d’un essai</th>
+<th style="text-align: right;">Conversion</th>
+<th style="text-align: right;">Churn mensuel</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pessimiste</td>
+<td style="text-align: right;">25 €</td>
+<td style="text-align: right;">10 %</td>
+<td style="text-align: right;">8 %</td>
+</tr>
+<tr class="even">
+<td>Intermédiaire</td>
+<td style="text-align: right;">12,50 €</td>
+<td style="text-align: right;">25 %</td>
+<td style="text-align: right;">4 %</td>
+</tr>
+<tr class="odd">
+<td>Optimiste</td>
+<td style="text-align: right;">5 €</td>
+<td style="text-align: right;">40 %</td>
+<td style="text-align: right;">2 %</td>
+</tr>
+</tbody>
+</table>
+<h2 id="campagne-initiale-et-funnel">Campagne initiale et funnel</h2>
+<p>En mode direct, le volume est saisi. En mode funnel, les réponses
+sont les prospects multipliés par le taux de réponse. À chaque étape
+suivante, appliquer successivement les taux de réservation, de présence
+et d’activation. Le résultat donne les entrées de la campagne. En vente
+directe, les entrées sont des opportunités commerciales et le coût
+technique d’essai est nul.</p>
+<ul>
+<li><strong>Clients attendus</strong> = entrées × conversion.
+<strong>Conversion globale</strong> = clients attendus ÷ prospects
+contactés. Le mode direct ne fournit aucun dénominateur « prospects
+».</li>
+<li><strong>Coût technique réel simulé</strong> = essais × coût moyen
+saisi. <strong>Exposition au plafond</strong> = essais × plafond
+technique. Une hypothèse de coût supérieure au plafond déclenche une
+observation et conserve sa valeur dans la simulation.</li>
+<li><strong>Heures d’onboarding</strong> = effectif accompagné × minutes
+÷ 60. Tous les essais sont accompagnés à l’entrée. En vente sans essai,
+seuls les nouveaux payants sont accompagnés lors de la conversion.</li>
+<li><strong>Coût humain</strong> = heures × coût horaire chargé. Le
+travail de prospection éventuel peut être valorisé dans les autres frais
+de campagne.</li>
+<li><strong>Commission unique</strong> = nouveaux payants × mensualité
+récurrente nette × taux de commission. Le décaissement a lieu à la
+première mensualité encaissée. Les installations et les dépassements
+sont exclus de l’assiette.</li>
+<li><strong>Investissement complet de cohorte</strong> = consommation
+d’essai + onboarding + publicité + logiciels + autres frais de campagne
++ commissions attendues. Le CAC technique divise la seule consommation
+d’essai par les nouveaux clients attendus. Le CAC complet divise
+l’investissement complet de cohorte par ces clients.</li>
+<li><strong>CAC à l’horizon</strong> = dépenses d’acquisition
+effectivement décaissées dans la projection ÷ total des conversions
+intervenues dans la même projection. Les essais des cohortes encore
+gratuites pèsent déjà sur le numérateur. Cet indicateur peut différer du
+CAC de cohorte.</li>
+<li><strong>Coût par étape</strong> = investissement complet de cohorte
+÷ volume atteint à l’étape. Une étape absente ou vide donne une valeur
+indéfinie.</li>
+</ul>
+<h2 id="calendrier-des-cohortes">Calendrier des cohortes</h2>
+<p>La campagne initiale démarre en M1. Une campagne récurrente démarre
+ensuite au début de chaque mois. Son volume vaut le volume initial × (1
++ croissance mensuelle) à la puissance du nombre de mois écoulés. Les
+budgets publicitaires, logiciels et autres frais de campagne sont fixes
+par lancement. L’onboarding et l’usage technique varient avec les
+volumes. Une campagne ponctuelle n’a qu’un lancement.</p>
+<p>Le modèle utilise des périodes de 30 jours et arrondit le délai
+d’essai au nombre entier supérieur de périodes. Un essai de 1 à 30 jours
+ouvert en M1 commence à produire du revenu en M2. Un essai de 31 à 60
+jours commence en M3. Une vente sans essai ou un délai nul peut produire
+un encaissement en M1. Les cohortes entrées trop tard pour convertir
+avant l’horizon contribuent aux coûts.</p>
+<p><strong>Actifs du mois</strong> = actifs précédents × (1 − churn) +
+nouvelles conversions. Le churn s’applique aux abonnés présents en début
+de période. Les nouveaux clients paient leur premier mois entier. La
+rétention d’une cohorte après <em>k</em> renouvellements vaut (1 −
+churn) à la puissance <em>k</em>. Le mode « durée de vie saisie »
+utilise churn = 1 ÷ durée de vie en mois.</p>
+<h2 id="revenus">Revenus</h2>
+<ul>
+<li><strong>Panier récurrent contractuel</strong> = somme pondérée des
+prix nets de remise + options récurrentes par abonné. Chaque mix doit
+totaliser 100 %. La remise s’applique au prix des formules. Les options
+s’ajoutent ensuite.</li>
+<li><strong>MRR</strong> = actifs × panier récurrent.
+<strong>ARR</strong> = MRR × 12. <strong>ARPU réalisé</strong> = MRR ÷
+actifs. Avant la première conversion, le panier contractuel existe et
+l’ARPU réalisé est indéfini.</li>
+<li><strong>Nouveau MRR</strong> = nouveaux abonnés × panier.
+<strong>MRR perdu</strong> = clients résiliés × panier.
+<strong>Variation nette</strong> = nouveau MRR − MRR perdu.</li>
+<li><strong>CA mensuel</strong> = MRR + actifs × dépassement mensuel
+moyen + nouveaux abonnés × frais d’installation. Le CA cumulé additionne
+les mois écoulés.</li>
+<li><strong>MRR d’une formule</strong> = actifs × part de la formule ×
+(prix net de remise + options). La somme des quatre lignes retrouve le
+MRR.</li>
+</ul>
+<h2 id="marges-et-résultat">Marges et résultat</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Calcul</th>
+<th>Mode coûts détaillés</th>
+<th>Mode marge brute saisie</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Marge brute</td>
+<td>CA − actifs × technique mensuelle − CA × frais de paiement</td>
+<td>CA × taux de marge brute</td>
+</tr>
+<tr class="even">
+<td>Contribution avant acquisition</td>
+<td>Marge brute − actifs × coût de support</td>
+<td>Marge brute − actifs × coût de support</td>
+</tr>
+<tr class="odd">
+<td>Résultat opérationnel</td>
+<td>Contribution − acquisition décaissée − coûts fixes</td>
+<td>Même formule</td>
+</tr>
+</tbody>
+</table>
+<p>La marge saisie doit déjà intégrer technique et frais de paiement, et
+laisser le support à déduire. Les coûts détaillés remplacés par cette
+marge n’interviennent plus. Le support et les charges fixes restent
+séparés. Les taux de marge brute et contributive réalisés divisent leurs
+montants cumulés par le CA cumulé.</p>
+<h2 id="valeur-client-rendement-et-seuils">Valeur client, rendement et
+seuils</h2>
+<ul>
+<li><strong>LTV simplifiée</strong> = ARPU contractuel × taux de marge
+brute récurrente ÷ churn, soit marge brute récurrente unitaire ÷ churn.
+La marge de référence exclut les installations et les dépassements. La
+LTV à âge donné additionne les marges des mois encore actifs et
+représente la valeur déjà générée par un abonné initial.</li>
+<li><strong>LTV/CAC</strong> = LTV ÷ CAC complet de cohorte.
+<strong>Payback</strong> = CAC complet ÷ contribution mensuelle
+récurrente unitaire. Ce délai commence à la conversion et ignore
+l’attrition pendant la récupération. Une contribution nulle ou négative
+ne rembourse pas un CAC positif.</li>
+<li><strong>ROI d’acquisition à horizon H</strong> = (contribution
+cumulée avant acquisition − acquisition cumulée décaissée) ÷ acquisition
+cumulée décaissée. Les charges fixes interviennent dans le résultat
+opérationnel. Le ROI et le résultat opérationnel peuvent donc avoir des
+signes différents.</li>
+<li><strong>ROAS</strong> = CA cumulé × part attribuée à la publicité ÷
+dépenses publicitaires cumulées. L’attribution est une hypothèse
+déclarée. Un ROAS de 3 signifie 3 € de CA attribué pour 1 € de
+publicité. Cette mesure ne déduit pas les coûts.</li>
+<li><strong>Clients au seuil mensuel</strong> = plafond entier de
+[(coûts fixes + acquisition décaissée du dernier mois) ÷ contribution
+mensuelle par actif, dépassements compris]. Ce calcul de couverture
+exclut les recettes exceptionnelles d’installation.</li>
+<li><strong>Conversion minimale de la campagne initiale</strong>.
+Appelons <em>A</em> les dépenses indépendantes des conversions,
+<em>E</em> les entrées et <em>V</em> la contribution attendue d’un
+payant jusqu’à l’horizon. <em>V</em> inclut sa probabilité de rétention,
+sa marge d’installation, ses dépassements et son support. On en déduit
+la commission et l’onboarding payant éventuel. Le seuil vaut <em>A</em>
+÷ (<em>E</em> × <em>V</em>). Il concerne la première cohorte, hors
+charges fixes. Un seuil supérieur à 100 % est irréalisable. Un
+dénominateur nul ou négatif ne fournit aucun seuil de récupération
+exploitable.</li>
+<li><strong>Équilibre mensuel</strong> et <strong>équilibre
+cumulé</strong> correspondent aux premiers mois ayant un revenu et un
+résultat mensuel ou cumulé positif ou nul. Une stratégie peut repasser
+sous son seuil par la suite.</li>
+</ul>
+<h2 id="trésorerie">Trésorerie</h2>
+<p>Les revenus sont encaissés et les coûts payés dans le mois où ils
+sont reconnus. L’application suppose un portefeuille initial vide et
+aucune créance, dette d’exploitation, TVA, fiscalité, immobilisation ou
+opération de financement. Dans ce modèle, le flux opérationnel du mois
+est égal au résultat du mois.</p>
+<ul>
+<li><strong>Trésorerie finale</strong> = trésorerie initiale + somme des
+entrées − somme des sorties.</li>
+<li><strong>Burn net</strong> = maximum entre zéro et les sorties du
+dernier mois moins ses entrées.</li>
+<li><strong>Runway</strong> = trésorerie positive disponible ÷ burn net
+positif, au rythme du dernier mois. Une trésorerie déjà négative et un
+burn positif donnent zéro mois de couverture. En l’absence de burn
+positif, le ratio est indéfini.</li>
+<li><strong>Financement minimal</strong> = maximum entre zéro et
+l’opposé du point bas de trésorerie, incluant l’ouverture et toutes les
+clôtures. La granularité mensuelle peut masquer un découvert
+intramensuel.</li>
+</ul>
+<h2 id="comparaisons-et-sensibilités">Comparaisons et sensibilités</h2>
+<p>Les scénarios comparés utilisent le même nombre de mois, déterminé
+par le scénario actif. Chacun conserve ses dates et ses hypothèses. Les
+courbes sont alignées par mois relatif. L’écart absolu vaut variante −
+référence. L’écart relatif vaut écart absolu ÷ valeur absolue de la
+référence. Une référence nulle rend l’écart relatif indéfini. Les écarts
+absolus entre taux s’expriment en points de pourcentage. Les classements
+traitent les égalités.</p>
+<p>Chaque canal est simulé isolément, avec ses propres coûts, son
+volume, sa conversion et sa rétention. En comparaison de canaux, les
+paramètres généraux du scénario actif sont communs. Ces projections ne
+supposent aucune attribution multicanale mesurée.</p>
+<p>Chaque matrice comporte 49 simulations intégrales. La valeur de case
+dépend de l’indicateur choisi. La couleur est liée au signe et à
+l’amplitude du résultat opérationnel cumulé sur l’horizon. Les seuils
+critiques indiquent les valeurs <strong>testées</strong> qui couvrent
+les dépenses. Une frontière exacte entre deux valeurs de grille peut
+s’en écarter.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Matrice</th>
+<th>Convention du test</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Coût d’essai × conversion</td>
+<td>Le parcours avec essai est imposé à la simulation de la case.</td>
+</tr>
+<tr class="even">
+<td>Conversion × churn</td>
+<td>Le taux de churn de la case prend la priorité sur la durée de vie
+saisie.</td>
+</tr>
+<tr class="odd">
+<td>ARPU × CAC</td>
+<td>L’ARPU remplace le panier. L’intégralité du CAC unitaire est imputée
+au lancement pour chaque futur payant attendu, en remplacement de toutes
+les composantes d’acquisition.</td>
+</tr>
+<tr class="even">
+<td>Nombre d’essais × coût moyen</td>
+<td>Le volume direct et le parcours avec essai s’appliquent. Les autres
+hypothèses restent celles du scénario.</td>
+</tr>
+<tr class="odd">
+<td>Marge contributive × rétention</td>
+<td>Le churn vaut 1 − rétention. La marge brute de calcul est portée à
+100 % et le support implicite est réglé pour obtenir la contribution
+récurrente unitaire cible.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="valeurs-limites">Valeurs limites</h2>
+<p><strong>n.d.</strong> signifie que l’indicateur n’a pas de valeur
+exploitable sous ces hypothèses. Une division par zéro ne devient pas
+artificiellement un zéro monétaire. Avec un churn nul et une marge brute
+unitaire positive, la LTV perpétuelle vaut +∞. Si cette marge est
+négative, elle vaut −∞. Si chaque mois génère exactement zéro de marge,
+sa somme reste nulle. La projection de trésorerie et les revenus sont
+toujours limités à l’horizon choisi.</p>
+</section></body></html>

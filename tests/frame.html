@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>Instance de validation</title>
+<script>
+(async()=>{
+ if(!parent.qaSession||parent===window){document.documentElement.textContent="Ouvrez browser.html pour lancer la validation.";return}
+ const real=window.localStorage, prefix="qa-"+parent.qaSession+"-";
+ Object.defineProperty(window,"localStorage",{value:{getItem:k=>real.getItem(prefix+k),setItem:(k,v)=>real.setItem(prefix+k,v),removeItem:k=>real.removeItem(prefix+k)}});
+ const source=await (await fetch("../index.html")).text();
+ document.open();
+ document.write(source.replace("<head>",'<head><base href="../">'));
+ document.close();
+ window.addEventListener("error",e=>parent.qaErrors.push(e.message));
+ window.addEventListener("unhandledrejection",e=>parent.qaErrors.push(String(e.reason)));
+})();
+</script>
